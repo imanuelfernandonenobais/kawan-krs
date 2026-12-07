@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
+
+/* Layout utama Dosen Wali */
+
+.dosen-redesign-layout {
+  width: 100%;
+  min-height: 100vh;
+  min-width: 0;
+
+  background: #f8fafc;
+  color: #111111;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+
+  padding-bottom: 64px;
+
+  box-sizing: border-box;
+}
+
+/* Font judul */
+
+.dosen-redesign-layout h1,
+.dosen-redesign-layout h2,
+.dosen-redesign-layout h3 {
+  font-family: "Poppins", "Inter", Arial, sans-serif;
+  color: #111111;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Font input dan tombol */
+
+.dosen-redesign-layout button,
+.dosen-redesign-layout input,
+.dosen-redesign-layout select,
+.dosen-redesign-layout textarea {
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* Aksesibilitas */
+
+.dosen-redesign-layout
+:is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* Tampilan responsif */
+
+@media (max-width: 768px) {
+  .dosen-redesign-layout {
+    padding-bottom: 32px;
+  }
+}
