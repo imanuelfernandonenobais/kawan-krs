@@ -1,50 +1,55 @@
-import {
-  Download,
-  BookOpen,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Edit3,
-  Trash2,
-  ShieldCheck,
-  AlertCircle,
-} from "lucide-react";
-
+import { Download, ChevronDown, ChevronUp } from "lucide-react";
 import { useFeedback } from "@/components/feedback-provider";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  CardDescription,
-} from "@/components/ui/card";
-import {
-  Collapsible,
-  CollapsibleTrigger,
-  CollapsibleContent,
-} from "@/components/ui/collapsible";
-import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
-import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell,
-} from "@/components/ui/table";
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "@/components/ui/avatar";
 
 import { useMahasiswaState } from "../state";
+import "./riwayat-page.css";
+
+const semesters = [
+  {
+    id: 5,
+    period: "Ganjil 2023/2024",
+    description:
+      "20 SKS Diselesaikan • Kecerdasan Artifisial, Jaringan Komputer, dll.",
+    ips: "3.85",
+  },
+  {
+    id: 4,
+    period: "Genap 2022/2023",
+    description:
+      "22 SKS Diselesaikan • Desain Algoritma, Sistem Operasi, Grafika Komputer",
+    ips: "3.90",
+  },
+  {
+    id: 3,
+    period: "Ganjil 2022/2023",
+    description:
+      "21 SKS Diselesaikan • Struktur Data & Algoritma, Aljabar Linier",
+    ips: "3.75",
+  },
+  {
+    id: 2,
+    period: "Genap 2021/2022",
+    description:
+      "21 SKS Diselesaikan • Matematika Diskret, Dasar Pemrograman 2, dll.",
+    ips: "3.78",
+  },
+  {
+    id: 1,
+    period: "Ganjil 2021/2022",
+    description:
+      "20 SKS Diselesaikan • Dasar Pemrograman 1, Kalkulus, Pengantar Sistem Digital",
+    ips: "3.85",
+  },
+];
 
 export function RiwayatPage() {
   const notify = useFeedback();
+
   const {
     openSemester,
     setOpenSemester,
@@ -58,668 +63,746 @@ export function RiwayatPage() {
     handleAddNilai,
     handleDeleteNilai,
   } = useMahasiswaState();
+
+  function resetForm() {
+    setInputMatkul("");
+    setInputSks("3");
+    setInputNilai("A");
+  }
+
   return (
-    <main className="mx-auto mt-6 flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-      {/* Top Bio Card */}
-      <Card>
-        <CardHeader className="flex flex-col flex-wrap items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="flex items-center gap-4">
-            <Avatar className="size-16">
-              <AvatarImage
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80"
-                alt="Nadya"
-              />
-              <AvatarFallback>NS</AvatarFallback>
-            </Avatar>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <CardTitle>
-                  <h2>Nadya Salsabila</h2>
-                </CardTitle>
-                <Badge variant="secondary">Cumlaude Track</Badge>
-                <Badge variant="secondary">Aktif Semester 7</Badge>
-              </div>
-              <CardDescription>
-                NIM 2106721094 • S1 Ilmu Komputer (Angkatan 2021) •{" "}
-                <span className="text-foreground font-semibold">🛡 Reguler</span>
-              </CardDescription>
-              <CardDescription>
-                👨‍🏫 Dosen Pembimbing Akademik:{" "}
-                <strong className="text-foreground">
-                  Prof. Dr. Ir. Wisnu Jatmiko, M.Eng.
-                </strong>
-              </CardDescription>
-            </div>
+    <main className="riwayat-redesign">
+
+      {/* JUDUL HALAMAN */}
+
+      <header className="rw-page-header">
+
+        <div>
+          <h1>Riwayat Studi &amp; Jalur Kelulusan</h1>
+
+          <p>
+            Pantau riwayat nilai, perkembangan akademik,
+            dan persiapan kelulusan Anda.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="rw-btn rw-btn-outline"
+          onClick={() =>
+            notify("Fitur unduh PDF belum tersedia.")
+          }
+        >
+          <Download size={18} aria-hidden="true" />
+          Unduh Ringkasan
+        </button>
+
+      </header>
+
+      {/* PROFIL MAHASISWA */}
+
+      <section className="rw-panel rw-profile">
+
+        <Avatar className="rw-profile-avatar">
+          <AvatarImage
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80"
+            alt="Foto Nadya Salsabila"
+          />
+          <AvatarFallback>NS</AvatarFallback>
+        </Avatar>
+
+        <div className="rw-profile-info">
+
+          <div className="rw-profile-name">
+            <h2>Nadya Salsabila</h2>
+
+            <span className="rw-badge rw-badge-red">
+              Aktif Semester 7
+            </span>
           </div>
-          <Button
+
+          <p>
+            NIM <strong>2106721094</strong> •
+            S1 Ilmu Komputer (Angkatan 2021) • Reguler
+          </p>
+
+          <p>
+            Dosen Pembimbing Akademik:{" "}
+            <strong>
+              Prof. Dr. Ir. Wisnu Jatmiko, M.Eng.
+            </strong>
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* RINGKASAN AKADEMIK */}
+
+      <section
+        className="rw-stats"
+        aria-label="Ringkasan akademik"
+      >
+
+        <article className="rw-panel rw-stat">
+
+          <p>IP Kumulatif</p>
+
+          <div className="rw-stat-value">
+            <strong>3.82</strong>
+            <span>/ 4.00</span>
+          </div>
+
+          <small className="rw-green">
+            Predikat Cumlaude
+          </small>
+
+        </article>
+
+        <article className="rw-panel rw-stat">
+
+          <p>SKS Telah Lulus</p>
+
+          <div className="rw-stat-value">
+            <strong>124</strong>
+            <span>/ 144 SKS</span>
+          </div>
+
+          <small>86.1% Selesai</small>
+
+        </article>
+
+        <article className="rw-panel rw-stat">
+
+          <p>Beban SKS Saat Ini</p>
+
+          <div className="rw-stat-value">
+            <strong>20</strong>
+            <span>SKS</span>
+          </div>
+
+          <small>5 Mata Kuliah</small>
+
+        </article>
+
+        <article className="rw-panel rw-stat">
+
+          <p>Target Lulus</p>
+
+          <div className="rw-stat-value">
+            <strong>Jul / Agu 2025</strong>
+          </div>
+
+          <small className="rw-green">
+            Tepat Waktu (8 Semester)
+          </small>
+
+        </article>
+
+        <article className="rw-panel rw-stat">
+
+          <p>Sisa SKS Kurikulum</p>
+
+          <div className="rw-stat-value">
+            <strong>0</strong>
+            <span>SKS Defisit</span>
+          </div>
+
+          <small>
+            Proyeksi tercukupi 144 SKS
+          </small>
+
+        </article>
+
+      </section>
+
+      {/* RIWAYAT TRANSKRIP STUDI */}
+
+      <section className="rw-section">
+
+        <div className="rw-heading">
+
+          <h2>Riwayat Transkrip Studi</h2>
+
+          <p>
+            Daftar perolehan nilai dan simulasi
+            akademik mahasiswa.
+          </p>
+
+        </div>
+
+        {/* SEMESTER 6 */}
+
+        <article className="rw-semester">
+
+          <button
             type="button"
+            className="rw-semester-header"
+            aria-expanded={openSemester === 6}
+            aria-controls="rw-transkrip-sem6"
             onClick={() =>
-              notify("Mengunduh ringkasan transkrip & jalur kelulusan PDF...")
+              setOpenSemester(
+                openSemester === 6 ? null : 6
+              )
             }
-            variant="outline"
           >
-            <Download data-icon="inline-start" />
-            Unduh Ringkasan
-          </Button>
-        </CardHeader>
-        <CardContent>
-          {/* 5 Stats Cards Row */}
-          <div className="grid grid-cols-2 gap-3 pt-6 text-center sm:grid-cols-3 lg:grid-cols-5">
-            <div className="border-border bg-muted rounded-xl border p-3">
-              <span className="text-muted-foreground block text-[9px] font-bold tracking-wider uppercase">
-                IPK Kumulatif
+
+            <div className="rw-semester-left">
+
+              <span className="rw-semester-number active">
+                6
               </span>
-              <span className="text-foreground mt-1 block text-xl font-black">
-                3.82{" "}
-                <span className="text-muted-foreground text-xs font-normal">
-                  / 4.00
-                </span>
-              </span>
-              <span className="text-foreground mt-1 block text-[9px] font-bold">
-                ★ Predikat Cumlaude
-              </span>
+
+              <div>
+                <h3>
+                  Semester 6 — Genap 2023/2024
+                </h3>
+
+                <p>
+                  {transkripSem6.reduce(
+                    (total, course) =>
+                      total + Number(course.sks),
+                    0
+                  )}{" "}
+                  SKS • {transkripSem6.length} Mata Kuliah
+                </p>
+              </div>
+
             </div>
 
-            <div className="border-border bg-muted rounded-xl border p-3">
-              <span className="text-muted-foreground block text-[9px] font-bold tracking-wider uppercase">
-                SKS Telah Lulus
-              </span>
-              <span className="text-foreground mt-1 block text-xl font-black">
-                124{" "}
-                <span className="text-muted-foreground text-xs font-normal">
-                  / 144 SKS
-                </span>
-              </span>
-              <span className="text-muted-foreground mt-1 block text-[9px] font-semibold">
-                86.1% Selesai
-              </span>
+            <div className="rw-semester-right">
+
+              <div className="rw-ips">
+                <span>IPS Semester</span>
+                <strong className="rw-red">3.80</strong>
+              </div>
+
+              {openSemester === 6 ? (
+                <ChevronUp size={22} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={22} aria-hidden="true" />
+              )}
+
             </div>
 
-            <div className="border-border bg-muted rounded-xl border p-3">
-              <span className="text-muted-foreground block text-[9px] font-bold tracking-wider uppercase">
-                Beban Sem. 7 (Aktif)
-              </span>
-              <span className="text-primary mt-1 block text-xl font-black">
-                20{" "}
-                <span className="text-muted-foreground text-xs font-normal">
-                  SKS
-                </span>
-              </span>
-              <span className="text-muted-foreground mt-1 block text-[9px] font-semibold">
-                5 Mata Kuliah
-              </span>
-            </div>
+          </button>
 
-            <div className="border-border bg-muted rounded-xl border p-3">
-              <span className="text-muted-foreground block text-[9px] font-bold tracking-wider uppercase">
-                Target Lulus
-              </span>
-              <span className="text-foreground mt-1 block text-base font-black">
-                Jul / Agu 2025
-              </span>
-              <span className="text-foreground mt-1 block text-[9px] font-semibold">
-                Tepat Waktu (8 Sem)
-              </span>
-            </div>
+          {openSemester === 6 && (
 
-            <div className="border-border bg-muted rounded-xl border p-3">
-              <span className="text-muted-foreground block text-[9px] font-bold tracking-wider uppercase">
-                Sisa SKS Kurikulum
-              </span>
-              <span className="text-foreground mt-1 block text-xl font-black">
-                0{" "}
-                <span className="text-muted-foreground text-xs font-normal">
-                  SKS Defisit
-                </span>
-              </span>
-              <span className="text-muted-foreground mt-1 block text-[9px]">
-                Tercukupi total 144 SKS
-              </span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+            <div
+              id="rw-transkrip-sem6"
+              className="rw-table-wrapper"
+            >
 
-      {/* Two Columns Grid */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        {/* ================= LEFT COLUMN: RIWAYAT TRANSKRIP STUDI ================= */}
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader className="">
-              <CardTitle>
-                <h3>Riwayat Transkrip Studi</h3>
-              </CardTitle>
-              <CardDescription>
-                Daftar perolehan nilai resmi dan simulasi mandiri mahasiswa
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-6">
-              {/* Input / Perbarui Nilai Mandiri */}
-              <form
-                onSubmit={handleAddNilai}
-                className="border-border bg-muted/40 flex flex-col gap-3 rounded-xl border p-4"
-              >
-                <FieldGroup>
-                  <div className="flex items-center justify-between">
-                    <div className="text-primary flex items-center gap-2 text-xs font-bold">
-                      <span className="bg-primary size-2 rounded-full"></span>
-                      Input / Perbarui Nilai Mandiri
-                    </div>
-                    <Badge variant="secondary">Simulasi &amp; Riwayat</Badge>
-                  </div>
-                  <p className="text-muted-foreground text-[11px]">
-                    Tambahkan capaian nilai semester untuk memperbarui proyeksi
-                    IPK seketika.
-                  </p>
-                  <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
-                    <Field>
-                      <FieldLabel htmlFor="riwayat-page-field-1">
-                        Pilih Semester Target
-                      </FieldLabel>
-                      <NativeSelect
-                        id="riwayat-page-field-1"
-                        className="w-full"
-                      >
-                        <NativeSelectOption>
-                          Semester 6 (Genap 2023/2024)
-                        </NativeSelectOption>
-                        <NativeSelectOption>
-                          Semester 7 (Ganjil 2024/2025)
-                        </NativeSelectOption>
-                      </NativeSelect>
-                    </Field>
+              <table className="rw-table">
 
-                    <Field>
-                      <FieldLabel htmlFor="riwayat-page-field-2">
-                        Kode &amp; Nama Mata Kuliah
-                      </FieldLabel>
-                      <Input
-                        id="riwayat-page-field-2"
-                        type="text"
-                        value={inputMatkul}
-                        onChange={(e) => setInputMatkul(e.target.value)}
-                        placeholder="Contoh: CS320 Pembelajaran Mesin"
-                        className="w-full"
-                      />
-                    </Field>
+                <thead>
+                  <tr>
+                    <th scope="col">Kode &amp; Mata Kuliah</th>
+                    <th scope="col">SKS</th>
+                    <th scope="col">Nilai</th>
+                    <th scope="col">Bobot</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
 
-                    <Field>
-                      <FieldLabel htmlFor="riwayat-page-field-3">
-                        Bobot SKS
-                      </FieldLabel>
-                      <NativeSelect
-                        id="riwayat-page-field-3"
-                        value={inputSks}
-                        onChange={(e) => setInputSks(e.target.value)}
-                        className="w-full"
-                      >
-                        <NativeSelectOption value="2">2 SKS</NativeSelectOption>
-                        <NativeSelectOption value="3">3 SKS</NativeSelectOption>
-                        <NativeSelectOption value="4">4 SKS</NativeSelectOption>
-                        <NativeSelectOption value="6">6 SKS</NativeSelectOption>
-                      </NativeSelect>
-                    </Field>
+                <tbody>
 
-                    <Field>
-                      <FieldLabel htmlFor="riwayat-page-field-4">
-                        Nilai Huruf
-                      </FieldLabel>
-                      <NativeSelect
-                        id="riwayat-page-field-4"
-                        value={inputNilai}
-                        onChange={(e) => setInputNilai(e.target.value)}
-                        className="w-full"
-                      >
-                        <NativeSelectOption value="A">
-                          A (4.00)
-                        </NativeSelectOption>
-                        <NativeSelectOption value="A-">
-                          A- (3.70)
-                        </NativeSelectOption>
-                        <NativeSelectOption value="B+">
-                          B+ (3.30)
-                        </NativeSelectOption>
-                        <NativeSelectOption value="B">
-                          B (3.00)
-                        </NativeSelectOption>
-                      </NativeSelect>
-                    </Field>
-                  </div>
-                  <Button type="submit" variant="default" className="w-full">
-                    <span>Simpan Nilai</span>
-                  </Button>
-                </FieldGroup>
-              </form>
-              {/* Semester Accordion List */}
-              <div className="flex flex-col gap-3">
-                {/* Semester 6 (Expanded Table) */}
-                <Collapsible
-                  className="border-border overflow-hidden rounded-xl border"
-                  open={openSemester === 6}
-                  onOpenChange={(open) => setOpenSemester(open ? 6 : null)}
-                >
-                  <CollapsibleTrigger
-                    render={
-                      <Button
-                        variant="secondary"
-                        className="h-auto w-full justify-between p-3.5 text-left whitespace-normal"
-                      />
-                    }
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="bg-muted text-foreground flex size-7 items-center justify-center rounded-lg text-xs font-black">
-                        6
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="text-foreground text-xs font-bold">
-                            Semester 6
-                          </h4>
-                          <Badge variant="secondary">Genap 2023/2024</Badge>
+                  {transkripSem6.map((course, idx) => (
+
+                    <tr key={idx}>
+
+                      <td>
+                        <strong>{course.code}</strong>
+                        {" — "}
+                        {course.name}
+                      </td>
+
+                      <td className="rw-center">
+                        {course.sks}
+                      </td>
+
+                      <td className="rw-center">
+
+                        <strong
+                          className={
+                            String(course.grade).startsWith("A")
+                              ? "rw-green"
+                              : "rw-warning"
+                          }
+                        >
+                          {course.grade}
+                        </strong>
+
+                      </td>
+
+                      <td className="rw-center">
+                        {course.weight}
+                      </td>
+
+                      <td>
+
+                        <div className="rw-actions">
+
+                          <button
+                            type="button"
+                            className="rw-btn rw-btn-outline"
+                            aria-label={`Edit ${course.name}`}
+                            onClick={() =>
+                              notify(
+                                `Fitur edit ${course.name} belum tersedia.`
+                              )
+                            }
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            className="rw-btn rw-btn-danger"
+                            aria-label={`Hapus ${course.name}`}
+                            onClick={() =>
+                              handleDeleteNilai(idx)
+                            }
+                          >
+                            Hapus
+                          </button>
+
                         </div>
-                        <p className="text-muted-foreground text-[10px]">
-                          20 SKS Diselesaikan • 6 Mata Kuliah
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="text-right">
-                        <span className="text-muted-foreground block text-[9px] font-bold uppercase">
-                          IPS Semester
-                        </span>
-                        <span className="text-primary text-xs font-black">
-                          3.80
-                        </span>
-                      </div>
-                      {openSemester === 6 ? (
-                        <ChevronUp data-icon="inline-start" />
-                      ) : (
-                        <ChevronDown data-icon="inline-start" />
-                      )}
-                    </div>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <div className="border-border bg-muted overflow-x-auto border-t p-3 text-xs">
-                      <Table className="w-full">
-                        <TableHeader>
-                          <TableRow>
-                            <TableHead>Kode &amp; Mata Kuliah</TableHead>
-                            <TableHead className="text-center">SKS</TableHead>
-                            <TableHead className="text-center">Nilai</TableHead>
-                            <TableHead className="text-center">Bobot</TableHead>
-                            <TableHead className="text-right">Aksi</TableHead>
-                          </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {transkripSem6.map((course, idx) => (
-                            <TableRow key={idx}>
-                              <TableCell>
-                                <strong className="text-foreground block text-[11px]">
-                                  {course.code}
-                                </strong>
-                                <span className="text-muted-foreground text-[10px]">
-                                  {course.name}
-                                </span>
-                              </TableCell>
-                              <TableCell className="text-center">
-                                {course.sks}
-                              </TableCell>
-                              <TableCell className="text-center">
-                                {course.grade}
-                              </TableCell>
-                              <TableCell className="text-center">
-                                {course.weight}
-                              </TableCell>
-                              <TableCell className="text-right whitespace-nowrap">
-                                <Button
-                                  aria-label="Edit"
-                                  onClick={() => notify(`Edit ${course.name}`)}
-                                  variant="ghost"
-                                  size="icon"
-                                >
-                                  <Edit3 data-icon="inline-start" />
-                                </Button>
-                                <Button
-                                  aria-label="Hapus"
-                                  onClick={() => handleDeleteNilai(idx)}
-                                  variant="ghost"
-                                  size="icon"
-                                  className="ml-1"
-                                >
-                                  <Trash2 data-icon="inline-start" />
-                                </Button>
-                              </TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </div>
-                  </CollapsibleContent>
-                </Collapsible>
 
-                {/* Semester 5 */}
-                <div className="border-border bg-background flex items-center justify-between rounded-xl border p-3.5">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-muted text-foreground flex size-7 items-center justify-center rounded-lg text-xs font-black">
-                      5
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-foreground text-xs font-bold">
-                          Semester 5
-                        </h4>
-                        <Badge variant="secondary">Ganjil 2023/2024</Badge>
-                      </div>
-                      <p className="text-muted-foreground text-[10px]">
-                        20 SKS Diselesaikan • 6 Mata Kuliah (Kecerdasan
-                        Artifisial, Jaringan Komputer, dll)
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-muted-foreground block text-[9px] font-bold uppercase">
-                      IPS Semester
-                    </span>
-                    <span className="text-primary text-xs font-black">
-                      3.85
-                    </span>
-                  </div>
+                      </td>
+
+                    </tr>
+
+                  ))}
+
+                  {transkripSem6.length === 0 && (
+                    <tr>
+                      <td colSpan={5}>
+                        Belum ada data mata kuliah.
+                      </td>
+                    </tr>
+                  )}
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          )}
+
+        </article>
+
+        {/* SEMESTER 5 SAMPAI 1 */}
+
+        {semesters.map((semester) => (
+
+          <article
+            className="rw-semester"
+            key={semester.id}
+          >
+
+            <div className="rw-semester-header">
+
+              <div className="rw-semester-left">
+
+                <span className="rw-semester-number">
+                  {semester.id}
+                </span>
+
+                <div>
+
+                  <h3>
+                    Semester {semester.id} —{" "}
+                    {semester.period}
+                  </h3>
+
+                  <p>{semester.description}</p>
+
                 </div>
 
-                {/* Semester 4 */}
-                <div className="border-border bg-background flex items-center justify-between rounded-xl border p-3.5">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-muted text-foreground flex size-7 items-center justify-center rounded-lg text-xs font-black">
-                      4
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-foreground text-xs font-bold">
-                          Semester 4
-                        </h4>
-                        <Badge variant="secondary">Genap 2022/2023</Badge>
-                      </div>
-                      <p className="text-muted-foreground text-[10px]">
-                        22 SKS Diselesaikan • Desain Algoritma, Sistem Operasi,
-                        Grafika Komputer
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-muted-foreground block text-[9px] font-bold uppercase">
-                      IPS Semester
-                    </span>
-                    <span className="text-primary text-xs font-black">
-                      3.90
-                    </span>
-                  </div>
-                </div>
-
-                {/* Semester 3 */}
-                <div className="border-border bg-background flex items-center justify-between rounded-xl border p-3.5">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-muted text-foreground flex size-7 items-center justify-center rounded-lg text-xs font-black">
-                      3
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-foreground text-xs font-bold">
-                          Semester 3
-                        </h4>
-                        <Badge variant="secondary">Ganjil 2022/2023</Badge>
-                      </div>
-                      <p className="text-muted-foreground text-[10px]">
-                        21 SKS Diselesaikan • Struktur Data &amp; Algoritma,
-                        Aljabar Linier
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-muted-foreground block text-[9px] font-bold uppercase">
-                      IPS Semester
-                    </span>
-                    <span className="text-primary text-xs font-black">
-                      3.75
-                    </span>
-                  </div>
-                </div>
-
-                {/* Semester 2 */}
-                <div className="border-border bg-background flex items-center justify-between rounded-xl border p-3.5">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-muted text-foreground flex size-7 items-center justify-center rounded-lg text-xs font-black">
-                      2
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-foreground text-xs font-bold">
-                          Semester 2
-                        </h4>
-                        <Badge variant="secondary">Genap 2021/2022</Badge>
-                      </div>
-                      <p className="text-muted-foreground text-[10px]">
-                        21 SKS Diselesaikan • Matematika Diskret, Dasar
-                        Pemrograman 2, dll
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-muted-foreground block text-[9px] font-bold uppercase">
-                      IPS Semester
-                    </span>
-                    <span className="text-primary text-xs font-black">
-                      3.78
-                    </span>
-                  </div>
-                </div>
-
-                {/* Semester 1 */}
-                <div className="border-border bg-background flex items-center justify-between rounded-xl border p-3.5">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-muted text-foreground flex size-7 items-center justify-center rounded-lg text-xs font-black">
-                      1
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-foreground text-xs font-bold">
-                          Semester 1
-                        </h4>
-                        <Badge variant="secondary">Ganjil 2021/2022</Badge>
-                      </div>
-                      <p className="text-muted-foreground text-[10px]">
-                        20 SKS Diselesaikan • Dasar Pemrograman 1, Kalkulus,
-                        Pengantar Sistem Digital
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-muted-foreground block text-[9px] font-bold uppercase">
-                      IPS Semester
-                    </span>
-                    <span className="text-primary text-xs font-black">
-                      3.85
-                    </span>
-                  </div>
-                </div>
               </div>
-            </CardContent>
-          </Card>
+
+              <div className="rw-semester-right">
+
+                <div className="rw-ips">
+                  <span>IPS Semester</span>
+                  <strong>{semester.ips}</strong>
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        ))}
+
+      </section>
+
+      {/* INPUT / PERBARUI NILAI MANDIRI */}
+
+      <section className="rw-panel rw-section">
+
+        <div className="rw-heading">
+
+          <h2>Input / Perbarui Nilai Mandiri</h2>
+
+          <p>
+            Tambahkan nilai mata kuliah untuk simulasi
+            akademik semester 6.
+          </p>
+
         </div>
 
-        {/* ================= RIGHT COLUMN: JALUR KELULUSAN MAHASISWA ================= */}
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader className="">
-              <CardTitle>
-                <h3>Jalur Kelulusan Mahasiswa</h3>
-              </CardTitle>
-              <CardDescription>
-                Audit kurikulum &amp; proyeksi penyelesaian studi tepat waktu
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-6">
-              {/* Prospek Box */}
-              <div className="border-border bg-muted flex flex-col gap-1 rounded-xl border p-4">
-                <div className="text-foreground flex items-center gap-2 text-xs font-bold">
-                  <ShieldCheck className="text-foreground size-4" />
-                  STATUS PROSPEK KELULUSAN: Sangat Tinggi (Predikat Cumlaude)
-                </div>
-                <p className="text-foreground text-xs leading-relaxed">
-                  Berada pada trajectory unggul. Menyelesaikan 20 SKS pada
-                  semester 7 ini akan menggenapkan total 144 SKS syarat
-                  kelulusan tanpa ada tanggungan semester antara.
-                </p>
-              </div>
-              {/* Progres SKS Kurikulum */}
-              <div className="flex flex-col gap-2">
-                <div className="text-foreground flex justify-between text-xs font-bold">
-                  <span>Progres SKS Kurikulum</span>
-                  <span className="text-primary">144 / 144 SKS (100%)</span>
-                </div>
-                <div className="bg-muted flex h-3 w-full overflow-hidden rounded-full">
-                  <div
-                    className="bg-primary"
-                    style={{ width: "86.1%" }}
-                    title="124 SKS Lulus"
-                  ></div>
-                  <div
-                    className="bg-rose-400"
-                    style={{ width: "13.9%" }}
-                    title="20 SKS Berjalan"
-                  ></div>
-                </div>
-                <div className="text-muted-foreground flex justify-between text-[10px] font-medium">
-                  <span>• 124 SKS Lulus (86.1%)</span>
-                  <span className="text-primary">
-                    • 20 SKS Berjalan (13.9%)
-                  </span>
-                  <span>Target 144 SKS</span>
-                </div>
+        <form
+          className="rw-grade-form"
+          onSubmit={handleAddNilai}
+        >
 
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="border-border bg-muted rounded-xl border p-3 text-center">
-                    <span className="text-muted-foreground block text-[10px] font-bold uppercase">
-                      Sisa Semester
-                    </span>
-                    <strong className="text-foreground mt-0.5 block text-sm">
-                      1 Semester
-                    </strong>
-                    <span className="text-muted-foreground text-[10px]">
-                      Semester 8 (Feb-Jul 2025)
-                    </span>
-                  </div>
+          <div className="rw-form-grid">
 
-                  <div className="border-border bg-muted rounded-xl border p-3 text-center">
-                    <span className="text-muted-foreground block text-[10px] font-bold uppercase">
-                      Kebutuhan SKS Sem 8
-                    </span>
-                    <strong className="text-foreground mt-0.5 block text-sm">
-                      0 - 4 SKS
-                    </strong>
-                    <span className="text-muted-foreground text-[10px]">
-                      Hanya Sidang/Publikasi
-                    </span>
-                  </div>
-                </div>
-              </div>
-              {/* Syarat Kelulusan S1 Fasilkom */}
-              <div className="flex flex-col gap-2.5 pt-2">
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-foreground flex items-center gap-1.5">
-                    <BookOpen className="text-primary size-3.5" />
-                    Syarat Kelulusan S1 Fasilkom
-                  </span>
-                  <span className="text-muted-foreground text-[10px] font-semibold">
-                    1 dari 2 Terpenuhi
-                  </span>
-                </div>
+            <div className="rw-field">
 
-                <div className="border-border bg-muted flex items-start justify-between gap-2 rounded-xl border p-3">
-                  <div className="flex items-start gap-2">
-                    <CheckCircle2 className="text-foreground mt-0.5 size-4 shrink-0" />
-                    <div>
-                      <strong className="text-foreground block text-xs">
-                        Jumlah SKS 144
-                      </strong>
-                      <p className="text-muted-foreground text-[10px]">
-                        Tercukupi total 144 SKS pasca menyelesaikan semester 7
-                        (20 SKS)
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-foreground text-[10px] font-bold whitespace-nowrap">
-                    124 / 144 SKS Lulus
-                  </span>
-                </div>
+              <label htmlFor="rw-semester-target">
+                Semester Target
+              </label>
 
-                <div className="border-border bg-muted/50 flex items-start justify-between gap-2 rounded-xl border p-3">
-                  <div className="flex items-start gap-2">
-                    <AlertCircle className="text-foreground mt-0.5 size-4 shrink-0" />
-                    <div>
-                      <strong className="text-foreground block text-xs">
-                        Tugas Akhir / Skripsi (6 SKS)
-                      </strong>
-                      <p className="text-foreground/80 text-[10px]">
-                        Tahap Bimbingan Bab 3 &amp; Pengumpulan Korpus Data
-                        Model AI
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-foreground text-[10px] font-bold whitespace-nowrap">
-                    Sedang Berjalan
-                  </span>
-                </div>
-              </div>
-              {/* Catatan Konsultasi Dosen PA */}
-              <div className="border-border bg-muted/70 flex flex-col gap-3 rounded-xl border p-4">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-foreground flex items-center gap-1.5 font-bold">
-                    💬 Catatan Konsultasi Dosen PA
-                  </span>
-                  <span className="text-muted-foreground text-[10px]">
-                    12 Oktober 2024
-                  </span>
-                </div>
+              <select
+                id="rw-semester-target"
+                defaultValue="6"
+              >
 
-                <div className="flex items-center gap-2.5">
-                  <Avatar>
-                    <AvatarFallback>WJ</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <strong className="text-foreground block text-xs leading-tight">
-                      Prof. Dr. Ir. Wisnu Jatmiko, M.Eng.
-                    </strong>
-                    <span className="text-muted-foreground text-[10px]">
-                      Guru Besar Fasilkom UI • Dosen PA
-                    </span>
-                  </div>
-                </div>
+                <option value="6">
+                  Semester 6 (2023/2024)
+                </option>
 
-                <p className="border-primary text-muted-foreground border-l-2 pl-3 text-xs leading-relaxed italic">
-                  "Pencapaian akademis Nadya sejauh ini sangat konsisten di zona
-                  Cumlaude. Untuk semester 7 ini, fokus utama adalah mematangkan
-                  pipeline eksperimen pada transformer model untuk skripsimu.
-                  Jika draft bab 4 dapat diselesaikan di Desember, kamu siap
-                  mendaftar sidang perdana di bulan Mei/Juni 2025."
-                </p>
+                <option value="7" disabled>
+                  Semester 7 (2024/2025)
+                </option>
 
-                <div className="flex items-center justify-between pt-1 text-xs">
-                  <Badge variant="secondary">
-                    ✓ Disetujui untuk Akselerasi Skripsi
-                  </Badge>
-                  <a
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                    className="text-primary text-[11px] font-bold hover:underline"
-                  >
-                    Lihat Log Bimbingan →
-                  </a>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              </select>
+
+            </div>
+
+            <div className="rw-field">
+
+              <label htmlFor="rw-matkul">
+                Kode / Nama Mata Kuliah
+              </label>
+
+              <input
+                id="rw-matkul"
+                type="text"
+                value={inputMatkul}
+                required
+                placeholder="Contoh: CS320 Pembelajaran Mesin"
+                onChange={(e) =>
+                  setInputMatkul(e.target.value)
+                }
+              />
+
+            </div>
+
+            <div className="rw-field">
+
+              <label htmlFor="rw-sks">
+                Beban SKS
+              </label>
+
+              <select
+                id="rw-sks"
+                value={inputSks}
+                onChange={(e) =>
+                  setInputSks(e.target.value)
+                }
+              >
+                <option value="2">2 SKS</option>
+                <option value="3">3 SKS</option>
+                <option value="4">4 SKS</option>
+                <option value="6">6 SKS</option>
+              </select>
+
+            </div>
+
+            <div className="rw-field">
+
+              <label htmlFor="rw-nilai">
+                Nilai Huruf
+              </label>
+
+              <select
+                id="rw-nilai"
+                value={inputNilai}
+                onChange={(e) =>
+                  setInputNilai(e.target.value)
+                }
+              >
+                <option value="A">A (4.00)</option>
+                <option value="A-">A- (3.70)</option>
+                <option value="B+">B+ (3.30)</option>
+                <option value="B">B (3.00)</option>
+              </select>
+
+            </div>
+
+          </div>
+
+          <div className="rw-form-actions">
+
+            <button
+              type="button"
+              className="rw-btn rw-btn-outline"
+              onClick={resetForm}
+            >
+              Reset
+            </button>
+
+            <button
+              type="submit"
+              className="rw-btn rw-btn-primary"
+            >
+              Simpan Nilai
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      {/* PANEL JALUR DAN SYARAT KELULUSAN */}
+
+      <div className="rw-two-columns">
+
+        {/* JALUR KELULUSAN */}
+
+        <section className="rw-panel rw-section">
+
+          <div className="rw-heading">
+
+            <h2>Jalur Kelulusan Mahasiswa</h2>
+
+            <p>
+              Audit kurikulum dan proyeksi
+              penyelesaian studi tepat waktu.
+            </p>
+
+          </div>
+
+          <div className="rw-success-panel">
+
+            <span className="rw-success-label">
+              STATUS PROSPEK KELULUSAN
+            </span>
+
+            <h3>
+              Sangat Tinggi (Predikat Cumlaude)
+            </h3>
+
+            <p>
+              Menyelesaikan 20 SKS pada semester 7
+              akan menggenapkan total 144 SKS
+              sebagai syarat kelulusan.
+            </p>
+
+          </div>
+
+          <div className="rw-progress-section">
+
+            <div className="rw-progress-heading">
+
+              <strong>
+                Proyeksi Progres SKS Kurikulum
+              </strong>
+
+              <strong className="rw-red">
+                144 / 144 SKS (100%)
+              </strong>
+
+            </div>
+
+            <div
+              className="rw-progress"
+              role="img"
+              aria-label="124 SKS lulus dan 20 SKS sedang berjalan dari target 144 SKS"
+            >
+
+              <div
+                className="rw-progress-complete"
+                style={{ width: "86.1%" }}
+              />
+
+              <div
+                className="rw-progress-current"
+                style={{ width: "13.9%" }}
+              />
+
+            </div>
+
+            <p className="rw-small">
+              124 SKS Lulus (86.1%) •
+              20 SKS Berjalan (13.9%) •
+              Target 144 SKS
+            </p>
+
+          </div>
+
+          <div className="rw-mini-grid">
+
+            <article className="rw-mini-panel">
+
+              <p>Sisa Semester</p>
+
+              <strong>1 Semester</strong>
+
+              <small>
+                Semester 8 (Feb–Jul 2025)
+              </small>
+
+            </article>
+
+            <article className="rw-mini-panel">
+
+              <p>Kebutuhan SKS Semester 8</p>
+
+              <strong>0–4 SKS</strong>
+
+              <small>Sidang / Publikasi</small>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        {/* SYARAT KELULUSAN */}
+
+        <section className="rw-panel rw-section">
+
+          <div className="rw-heading">
+
+            <h2>Syarat Kelulusan S1 Fasilkom</h2>
+
+            <p>
+              Daftar periksa persyaratan
+              yudisium sarjana.
+            </p>
+
+          </div>
+
+          <article className="rw-requirement">
+
+            <div className="rw-requirement-heading">
+
+              <h3>Jumlah SKS 144</h3>
+
+              <span className="rw-badge rw-badge-green">
+                Dalam Proyeksi Terpenuhi
+              </span>
+
+            </div>
+
+            <p>
+              124 / 144 SKS telah lulus.
+              Target 144 SKS diproyeksikan tercapai
+              setelah menyelesaikan 20 SKS
+              pada semester 7.
+            </p>
+
+          </article>
+
+          <article className="rw-requirement">
+
+            <div className="rw-requirement-heading">
+
+              <h3>Tugas Akhir / Skripsi (6 SKS)</h3>
+
+              <span className="rw-badge rw-badge-warning">
+                Belum Terpenuhi
+              </span>
+
+            </div>
+
+            <p>
+              Sedang berjalan — tahap bimbingan Bab 3
+              dan pengumpulan korpus data Model AI.
+            </p>
+
+          </article>
+
+        </section>
+
       </div>
+
+      {/* CATATAN KONSULTASI DOSEN PA */}
+
+      <section className="rw-panel rw-section">
+
+        <div className="rw-consultation-header">
+
+          <h2>Catatan Konsultasi Dosen PA</h2>
+
+          <time dateTime="2024-10-12">
+            12 Oktober 2024
+          </time>
+
+        </div>
+
+        <div className="rw-lecturer">
+
+          <div className="rw-lecturer-avatar">
+            WJ
+          </div>
+
+          <div>
+
+            <h3>
+              Prof. Dr. Ir. Wisnu Jatmiko, M.Eng.
+            </h3>
+
+            <p>
+              Guru Besar Fasilkom UI •
+              Dosen Pembimbing Akademik
+            </p>
+
+          </div>
+
+        </div>
+
+        <blockquote className="rw-note">
+
+          “Pencapaian akademis Nadya sejauh ini sangat
+          konsisten di zona Cumlaude. Untuk semester 7 ini,
+          fokus utama adalah mematangkan pipeline eksperimen
+          pada transformer model untuk skripsimu.
+          Jika draft bab 4 dapat diselesaikan di Desember,
+          kamu siap mendaftar sidang perdana
+          di bulan Mei/Juni 2025.”
+
+        </blockquote>
+
+        <div className="rw-consultation-footer">
+
+          <span className="rw-badge rw-badge-green">
+            Disetujui untuk Akselerasi Skripsi
+          </span>
+
+          <button
+            type="button"
+            className="rw-btn rw-btn-outline"
+            onClick={() =>
+              notify("Log bimbingan belum tersedia.")
+            }
+          >
+            Lihat Log Bimbingan
+          </button>
+
+        </div>
+
+      </section>
+
     </main>
   );
 }
