@@ -1,1 +1,920 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
 
+/* =====================================
+   PENGATURAN UTAMA
+===================================== */
+
+.riwayat-redesign {
+  --rw-red: #991b1b;
+  --rw-ink: #111111;
+  --rw-muted: #374151;
+  --rw-border: #d1d5db;
+  --rw-bg: #f8fafc;
+  --rw-green: #166534;
+
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 32px clamp(16px, 2.6vw, 40px) 48px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  background: var(--rw-bg);
+  color: var(--rw-ink);
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.riwayat-redesign *,
+.riwayat-redesign *::before,
+.riwayat-redesign *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   TYPOGRAPHY
+===================================== */
+
+.riwayat-redesign h1,
+.riwayat-redesign h2,
+.riwayat-redesign h3,
+.riwayat-redesign p,
+.riwayat-redesign blockquote {
+  margin: 0;
+}
+
+.riwayat-redesign h1,
+.riwayat-redesign h2,
+.riwayat-redesign h3 {
+  font-family: "Poppins", "Inter", Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--rw-ink);
+}
+
+.riwayat-redesign h1 {
+  font-size: 32px;
+}
+
+.riwayat-redesign h2 {
+  font-size: 24px;
+}
+
+.riwayat-redesign h3 {
+  font-size: 18px;
+}
+
+.riwayat-redesign p {
+  color: var(--rw-muted);
+}
+
+.riwayat-redesign small,
+.riwayat-redesign .rw-small {
+  font-size: 16px;
+  color: var(--rw-muted);
+}
+
+.riwayat-redesign .rw-green {
+  color: #166534;
+}
+
+.riwayat-redesign .rw-red {
+  color: #991b1b;
+}
+
+.riwayat-redesign .rw-warning {
+  color: #92400e;
+}
+
+/* =====================================
+   HEADER HALAMAN
+===================================== */
+
+.riwayat-redesign .rw-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 16px;
+}
+
+.rw-page-header h1 {
+  margin-bottom: 6px;
+}
+
+.rw-page-header > div {
+  min-width: 0;
+  flex: 1 1 460px;
+}
+
+.rw-heading {
+  display: grid;
+  gap: 6px;
+}
+
+/* =====================================
+   PANEL UTAMA
+===================================== */
+
+.riwayat-redesign .rw-panel {
+  min-width: 0;
+
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid var(--rw-border);
+  border-radius: 10px;
+
+  box-shadow: none;
+}
+
+.rw-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* =====================================
+   PROFIL MAHASISWA
+===================================== */
+
+.rw-profile {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 20px;
+}
+
+.riwayat-redesign .rw-profile-avatar {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.rw-profile-avatar img {
+  object-fit: cover;
+}
+
+.rw-profile-info {
+  display: grid;
+  gap: 6px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+.rw-profile-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.rw-profile-name h2 {
+  font-size: 24px;
+}
+
+/* =====================================
+   LABEL STATUS
+===================================== */
+
+.riwayat-redesign .rw-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 10px;
+
+  border-radius: 5px;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  white-space: normal;
+}
+
+.rw-badge-red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rw-badge-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rw-badge-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* =====================================
+   LIMA KARTU STATISTIK
+===================================== */
+
+.rw-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+
+  gap: 16px;
+}
+
+.riwayat-redesign .rw-stat {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  gap: 10px;
+  padding: 20px;
+
+  min-height: 172px;
+}
+
+.rw-stat p {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.rw-stat-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.rw-stat-value strong {
+  color: var(--rw-ink);
+
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+
+  overflow-wrap: break-word;
+}
+
+.rw-stat-value span {
+  font-size: 16px;
+  color: var(--rw-muted);
+}
+
+/* =====================================
+   RIWAYAT SEMESTER
+===================================== */
+
+.riwayat-redesign .rw-semester {
+  min-width: 0;
+
+  border: 1px solid var(--rw-border);
+  border-radius: 10px;
+
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.riwayat-redesign .rw-semester-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  gap: 20px;
+  padding: 20px 24px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: var(--rw-ink);
+
+  font-family: inherit;
+  text-align: left;
+}
+
+button.rw-semester-header {
+  cursor: pointer;
+}
+
+.riwayat-redesign button.rw-semester-header:hover {
+  background: #f9fafb;
+}
+
+.rw-semester-left {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 16px;
+}
+
+.rw-semester-left > div {
+  min-width: 0;
+}
+
+.rw-semester-left h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.rw-semester-left p {
+  font-size: 16px;
+}
+
+.rw-semester-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  background: #f3f4f6;
+  color: #111111;
+
+  border: 1px solid var(--rw-border);
+  border-radius: 6px;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.riwayat-redesign .rw-semester-number.active {
+  background: var(--rw-red);
+  border-color: var(--rw-red);
+  color: #ffffff;
+}
+
+.rw-semester-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  gap: 16px;
+}
+
+.rw-ips {
+  display: grid;
+  gap: 3px;
+
+  text-align: right;
+}
+
+.rw-ips span {
+  font-size: 15px;
+  color: var(--rw-muted);
+}
+
+.rw-ips strong {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* =====================================
+   TABEL TRANSKRIP STUDI
+===================================== */
+
+.rw-table-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  border-top: 1px solid var(--rw-border);
+}
+
+.riwayat-redesign .rw-table {
+  width: 100%;
+  min-width: 760px;
+
+  border-collapse: collapse;
+
+  background: #ffffff;
+  color: var(--rw-ink);
+
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.riwayat-redesign .rw-table th {
+  padding: 16px 20px;
+
+  background: #f3f4f6;
+  color: #111111;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  border-bottom: 1px solid var(--rw-border);
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+.riwayat-redesign .rw-table td {
+  padding: 16px 20px;
+
+  background: #ffffff;
+  color: #111111;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  vertical-align: middle;
+}
+
+.rw-table th:first-child {
+  width: 48%;
+  text-align: left;
+}
+
+.rw-table th:last-child {
+  min-width: 185px;
+}
+
+.rw-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.riwayat-redesign .rw-table tbody tr:hover td {
+  background: #f9fafb;
+}
+
+.rw-center {
+  text-align: center;
+}
+
+.rw-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  white-space: nowrap;
+}
+
+/* =====================================
+   TOMBOL
+===================================== */
+
+.riwayat-redesign .rw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 48px;
+
+  padding: 10px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  white-space: normal;
+  text-align: center;
+
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.riwayat-redesign .rw-btn-primary {
+  background: #991b1b;
+  color: #ffffff;
+  border-color: #991b1b;
+}
+
+.riwayat-redesign .rw-btn-primary:hover {
+  background: #7f1d1d;
+}
+
+.riwayat-redesign .rw-btn-outline {
+  background: #ffffff;
+  color: #111111;
+  border-color: #d1d5db;
+}
+
+.riwayat-redesign .rw-btn-outline:hover {
+  background: #f3f4f6;
+}
+
+.riwayat-redesign .rw-btn-danger {
+  background: #ffffff;
+  color: #991b1b;
+  border-color: #d1d5db;
+}
+
+.riwayat-redesign .rw-btn-danger:hover {
+  background: #fef2f2;
+}
+
+.riwayat-redesign .rw-actions .rw-btn {
+  min-height: 44px;
+
+  padding: 8px 12px;
+
+  font-size: 16px;
+}
+
+.riwayat-redesign
+:is(button, input, select):focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   FORM INPUT NILAI
+===================================== */
+
+.rw-grade-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rw-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+
+  gap: 18px;
+}
+
+.rw-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 8px;
+}
+
+.rw-field label {
+  color: var(--rw-ink);
+
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.riwayat-redesign .rw-field input,
+.riwayat-redesign .rw-field select {
+  width: 100%;
+  min-width: 0;
+
+  min-height: 52px;
+
+  padding: 12px;
+
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+
+  background: #ffffff;
+  color: #111111;
+
+  font-family: inherit;
+  font-size: 17px;
+}
+
+.riwayat-redesign .rw-field select {
+  appearance: auto;
+}
+
+.riwayat-redesign .rw-field input::placeholder {
+  color: #6b7280;
+}
+
+.rw-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+/* =====================================
+   PANEL DUA KOLOM
+===================================== */
+
+.rw-two-columns {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* =====================================
+   STATUS PROSPEK KELULUSAN
+===================================== */
+
+.rw-success-panel {
+  display: grid;
+  gap: 8px;
+
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+
+  padding: 18px;
+}
+
+.rw-success-label {
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #166534;
+}
+
+.riwayat-redesign .rw-success-panel h3 {
+  color: #166534;
+  font-size: 20px;
+}
+
+.rw-success-panel p {
+  color: #374151;
+  font-size: 17px;
+}
+
+/* =====================================
+   PROGRES KELULUSAN
+===================================== */
+
+.rw-progress-section {
+  display: grid;
+  gap: 12px;
+}
+
+.rw-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  font-size: 17px;
+}
+
+.riwayat-redesign .rw-progress {
+  display: flex;
+
+  width: 100%;
+  height: 12px;
+
+  border-radius: 20px;
+  background: #e5e7eb;
+
+  overflow: hidden;
+}
+
+.rw-progress-complete {
+  background: #991b1b;
+}
+
+.rw-progress-current {
+  background: #e8a0a0;
+}
+
+.rw-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rw-mini-panel {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 8px;
+
+  padding: 18px;
+
+  background: #f8fafc;
+  border: 1px solid var(--rw-border);
+  border-radius: 8px;
+}
+
+.rw-mini-panel p {
+  font-size: 16px;
+}
+
+.rw-mini-panel strong {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+/* =====================================
+   SYARAT KELULUSAN
+===================================== */
+
+.rw-requirement {
+  display: grid;
+  gap: 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid var(--rw-border);
+  border-radius: 8px;
+
+  padding: 20px;
+}
+
+.rw-requirement-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.rw-requirement p {
+  font-size: 17px;
+}
+
+/* =====================================
+   CATATAN DOSEN PA
+===================================== */
+
+.rw-consultation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.rw-consultation-header time {
+  font-size: 16px;
+  color: var(--rw-muted);
+}
+
+.rw-lecturer {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.rw-lecturer-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #991b1b;
+  color: #ffffff;
+
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.rw-lecturer p {
+  font-size: 16px;
+}
+
+.riwayat-redesign .rw-note {
+  background: #f8fafc;
+
+  border: 1px solid var(--rw-border);
+  border-radius: 8px;
+
+  padding: 20px;
+
+  color: #111111;
+
+  font-size: 18px;
+  line-height: 1.7;
+  font-style: normal;
+}
+
+.rw-consultation-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+
+  .rw-form-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .rw-two-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 760px) {
+
+  .riwayat-redesign {
+    padding: 24px 16px 32px;
+    gap: 20px;
+  }
+
+  .riwayat-redesign h1 {
+    font-size: 28px;
+  }
+
+  .riwayat-redesign h2 {
+    font-size: 22px;
+  }
+
+  .riwayat-redesign .rw-panel {
+    padding: 18px;
+  }
+
+  .rw-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .rw-form-grid,
+  .rw-two-columns,
+  .rw-mini-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .riwayat-redesign .rw-semester-header {
+    flex-wrap: wrap;
+
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .rw-semester-left {
+    flex: 1 1 100%;
+  }
+
+  .rw-semester-right {
+    margin-left: auto;
+  }
+
+  .rw-form-actions .rw-btn {
+    flex: 1;
+  }
+
+  .rw-profile-info {
+    flex: 1 1 100%;
+  }
+
+  .rw-consultation-footer {
+    align-items: flex-start;
+  }
+
+}
+
+@media (max-width: 440px) {
+
+  .rw-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
